@@ -61,7 +61,7 @@ const sectors = [
 ];
 const slides = [
   {name: ['Карьерный самосвал', 'Mining haul truck'], spots: [['lights', 72, 44.3], ['seats', 72, 24], ['vision', 88, 45]]},
-  {name: ['Гусеничный экскаватор', 'Crawler excavator'], spots: [['lights', 76, 24], ['seats', 84, 42], ['vision', 90, 48]]},
+  {name: ['Гусеничный экскаватор', 'Crawler excavator'], spots: [['lights', 85.15, 28.5], ['seats', 84, 42], ['vision', 90, 48]]},
   {name: ['Фронтальный погрузчик', 'Wheel loader'], spots: [['lights', 75, 19], ['seats', 81, 31], ['vision', 90, 38]]}
 ];
 
