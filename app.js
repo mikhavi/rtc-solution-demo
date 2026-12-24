@@ -1,0 +1,265 @@
+const $ = selector => document.querySelector(selector);
+const $$ = selector => [...document.querySelectorAll(selector)];
+const copy = {
+  products: ['Каталог', 'Catalogue'],
+  about: ['О компании', 'About us'],
+  industries: ['Отрасли', 'Industries'],
+  contacts: ['Контакты', 'Contacts'],
+  tag: ['Промышленные решения', 'Industrial solutions'],
+  h1: ['Оборудование', 'Equipment for'],
+  h2: ['для спецтехники', 'heavy machinery'],
+  sub: ['Подбор и поставка оборудования для горнодобывающей, строительной и транспортной отраслей Казахстана.', 'Equipment selection and supply for mining, construction and transport across Kazakhstan.'],
+  go: ['Перейти в каталог', 'Explore products'],
+  catalog: ['Каталог продукции', 'Product catalogue'],
+  search: ['Поиск по каталогу', 'Search products'],
+  empty: ['Ничего не найдено. Попробуйте другое название или модель.', 'No matches. Try another name or model.'],
+  reset: ['Сбросить поиск', 'Clear search'],
+  home: ['Главная', 'Home'],
+  categories: ['Категории', 'Categories'],
+  all: ['Все категории', 'All categories'],
+  found: ['Результаты поиска', 'Search results'],
+  company: ['С 2023 года мы подбираем и поставляем оборудование для спецтехники в Казахстане. Наша инженерная команда работает в Караганде. Мы помогаем предприятиям оснащать парк машин и сокращать время простоя при обслуживании и ремонте.', 'Since 2023, our engineering team in Karaganda has selected and supplied equipment for heavy machinery across Kazakhstan. We help businesses equip their fleets and reduce downtime during maintenance and repairs.'],
+  approach: ['Подбор начинаем с задачи оператора и механика. Уточняем модель машины, условия на площадке и длительность смены. Затем проверяем, как установить оборудование, подключить его к бортовой сети и сохранить доступ к узлам для обслуживания.', 'We start with what operators and mechanics need. We review the machine model, working conditions and shift length, then check mounting points, power connections and access for maintenance.'],
+  cab: ['Оснащение кабины', 'Cab equipment'],
+  cabText: ['Подбираем сиденье по высоте кабины и расположению креплений. Учитываем вибрацию, диапазон регулировок и положение органов управления.', 'We match seats to cab height and mounting points, taking vibration, adjustment range and control positions into account.'],
+  safety: ['Обзор и безопасность', 'Visibility and safety'],
+  safetyText: ['Определяем, какие зоны водитель не видит из кабины. Подбираем камеры кругового обзора и системы предупреждения о людях рядом с машиной.', 'We identify blind spots from the cab and select surround-view cameras and pedestrian alerts for the areas the driver cannot see.'],
+  service: ['Техническое обслуживание', 'Maintenance'],
+  serviceText: ['Для замены детали сверяем маркировку, размеры и разъёмы. Для выездных бригад подбираем переносные топливные баки и освещение места ремонта.', 'For replacements, we check part numbers, dimensions and connectors. We also select portable fuel tanks and work lights for mobile repair crews.'],
+  field: ['Работа в полевых условиях', 'Field operations'],
+  fieldTitle: ['Свет и питание вдали от сети', 'Off-grid lighting and power'],
+  fieldText: ['Выездным бригадам для ночного ремонта мы подбираем светильники на треногах с направленным лучом. Если нужно осветить всю площадку, предлагаем башни с круговым светом. Мобильную световую мачту может установить один человек.', 'For night repairs, we offer directional tripod lights. For larger work sites, we select full-circle lighting towers. A single operator can set up a mobile light tower.'],
+  battery: ['Сменные аккумуляторы позволяют продолжать работу во время зарядки запасного комплекта. Для камер и датчиков на удалённых участках есть автономные мачты с подключением солнечной панели.', 'Swappable batteries keep lights running while the spare set charges. For cameras and sensors at remote sites, we offer stand-alone masts with solar panel connections.'],
+  lighting: ['Фары и освещение', 'Explore work lights'],
+  city: ['Караганда, Казахстан', 'Karaganda, Kazakhstan'],
+  use: ['Отрасли применения', 'Industries we serve'],
+  help: ['Подберём оборудование', 'Find the right equipment'],
+  message: ['Напишите нам в WhatsApp. Укажите модель техники и задачу, а если нужна замена детали, приложите фото её маркировки.', 'Send us the machine model and your requirements on WhatsApp. For replacement parts, include a photo of the part number.'],
+  write: ['Написать в WhatsApp', 'Message on WhatsApp'],
+  phone: ['Телефон и WhatsApp', 'Phone and WhatsApp'],
+  mail: ['Электронная почта', 'Email'],
+  office: ['Город', 'Location'],
+  legal: ['© ТОО «RTC Solution»', '© RTC Solution LLP'],
+  up: ['Наверх', 'Back to top'],
+  previous: ['Предыдущий слайд', 'Previous slide'],
+  next: ['Следующий слайд', 'Next slide'],
+  menu: ['Меню', 'Menu'],
+  close: ['Закрыть', 'Close'],
+  zoom: ['Увеличить фото', 'Enlarge photo'],
+  seatNote: ['Для CAT 777 и 785-7 уточните совместимость по серийному номеру машины.', 'For CAT 777 and 785-7, confirm fit using the machine serial number.'],
+  example: ['Пример исполнения', 'Illustrative example'],
+  details: ['Подробнее', 'View details']
+};
+
+const sectors = [
+  ['Горнодобывающая промышленность', 'Mining', 'M3 16 15 5l7 8 5-4 10 10M2 33l12-13 6 7 5-4 12 10M3 25l5-5m8-8 4 6m9-3 3 4'],
+  ['Строительство и инфраструктура', 'Construction and infrastructure', 'M2 34h36M6 34V13h8v21m0-24 14-6v30M19 15h4m-4 6h4m-4 6h4m5-10h6v17'],
+  ['Нефть и газ', 'Oil and gas', 'M2 34h36M11 34l8-19 8 19m-13-6h10M5 13l29-8 2 6-30 8zM7 19v15m25-22v15m-3 0h6v7'],
+  ['Железные и автомобильные дороги', 'Rail and road transport', 'M8 21V10Q8 4 14 4h12q6 0 6 6v11q0 6-6 6H14q-6 0-6-6ZM8 17h24m-12 0V9M8 9h24M15 27l-7 9m17-9 7 9m-20-5h16M14 22h1m10 0h1'],
+  ['Заводы и фабрики', 'Manufacturing', 'M3 34V17l10-6v6l10-6v7l6-4 1-10h4l2 30zM9 24h3m6 0h3m6 0h3M9 29h3m6 0h3m6 0h3'],
+  ['Спасательные службы', 'Emergency services', 'm20 3 14 5v10c0 9-6 14-14 19C12 32 6 27 6 18V8zM20 12v13m-6.5-6.5h13']
+];
+const slides = [
+  {name: ['Карьерный самосвал', 'Mining haul truck'], spots: [['lights', 72, 44.3], ['seats', 72, 24], ['vision', 88, 45]]},
+  {name: ['Гусеничный экскаватор', 'Crawler excavator'], spots: [['lights', 76, 24], ['seats', 84, 42], ['vision', 90, 48]]},
+  {name: ['Фронтальный погрузчик', 'Wheel loader'], spots: [['lights', 75, 19], ['seats', 81, 31], ['vision', 90, 38]]}
+];
+
+const params = new URLSearchParams(location.search);
+const standalone = !!($('#home') && $('#catalog'));
+const inCatalog = standalone ? params.get('page') === 'catalog' : !!$('#catalog');
+if (standalone) {
+  $(inCatalog ? '#home' : '#catalog').remove();
+  document.body.classList.toggle('catalog-page', inCatalog);
+}
+let lang = 0;
+try { lang = localStorage.getItem('rtc-lang') === '1' ? 1 : 0; } catch {}
+if (location.protocol === 'file:' && params.has('lang')) lang = Number(params.get('lang') === 'en');
+let slide = 0;
+const dialog = $('dialog');
+const search = $('.search input');
+const upLink = $('.up');
+function updateUpLink() {
+  const onFirstScreen = window.scrollY < window.innerHeight;
+  if (upLink.inert !== onFirstScreen) upLink.inert = onFirstScreen;
+}
+window.addEventListener('scroll', updateUpLink, {passive:true});
+window.addEventListener('resize', updateUpLink);
+window.addEventListener('pageshow', updateUpLink);
+updateUpLink();
+
+const icon = '<svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg>';
+const byId = id => catalog.find(category => category.id === id);
+const imageSrc = name => 'assets/catalog/' + name + '.webp';
+const t = key => copy[key][lang];
+const two = number => String(number).padStart(2, '0');
+
+// File URLs may use separate storage per page. Carry the language across links.
+function url(page, hash = '') {
+  const args = new URLSearchParams();
+  if (standalone && page === 'catalog') args.set('page', 'catalog');
+  if (location.protocol === 'file:') args.set('lang', lang ? 'en' : 'ru');
+  const file = standalone ? location.pathname.split('/').pop() : page + '.html';
+  return file + (args.size ? '?' + args : '') + hash;
+}
+
+function setSlide(number) {
+  slide = (number + slides.length) % slides.length;
+  $$('.scene img').forEach((image, i) => image.classList.toggle('current', slide === i));
+  $('.progress b').textContent = two(slide + 1);
+  $('.progress i').style.transform = 'translateX(' + slide * 100 + '%)';
+  $('.vehicle').textContent = slides[slide].name[lang];
+  $('.spots').innerHTML = slides[slide].spots.map(([id, x, y]) =>
+    `<a href="${url('catalog','#'+id)}" style="left:${x}%;top:${y}%" class="spot ${x > 80 ? 'left' : ''}" aria-label="${byId(id).title[lang]}"><span>${byId(id).title[lang]}</span></a>`
+  ).join('');
+}
+
+function render() {
+  document.documentElement.lang = lang ? 'en' : 'ru';
+  document.title = inCatalog ? t('catalog') + ' — RTC Solution' : 'RTC Solution — ' + t('h1') + ' ' + t('h2');
+  $$('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
+  $$('.language button').forEach((button, i) => button.setAttribute('aria-pressed', i === lang));
+  $('.burger').setAttribute('aria-label', t('menu'));
+  $$('a.logo').forEach(a => a.href = inCatalog ? url('index') : '#top');
+  for (const key of ['about','industries']) {
+    $('nav [data-t="'+key+'"]').href = inCatalog ? url('index','#'+key) : '#'+key;
+  }
+  $('nav [data-t="products"]').href = url('catalog');
+  if (inCatalog) {
+    $('.crumbs a:first-child').href = url('index');
+    $('.crumbs a[data-t="products"]').href = url('catalog');
+    search.placeholder = t('search');
+    search.setAttribute('aria-label', t('search'));
+    $$('.close').forEach(button => button.setAttribute('aria-label',t('close')));
+    $('#cards').innerHTML = catalog.map(c =>
+      `<a class="card" href="#${c.id}"><img src="${imageSrc(c.cover)}" alt=""><span>${c.title[lang]}</span>${icon}</a>`
+    ).join('');
+    renderListing();
+  } else {
+    $('#prev').setAttribute('aria-label',t('previous'));
+    $('#next').setAttribute('aria-label',t('next'));
+    $('.copy a').href = url('catalog');
+    $('.field a').href = url('catalog', '#lights');
+    $('.industry-grid').innerHTML = sectors.map(row =>
+      `<div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="${row[2]}"/></svg><span>${row[lang]}</span></div>`
+    ).join('');
+    setSlide(slide);
+  }
+}
+
+let categoryId = location.hash.slice(1);
+function renderListing() {
+  const normalize = str => str.toLowerCase().replace(/ё/g, 'е').replace(/[\s-]+/g, '');
+  const words = search.value.split(/\s+/).map(normalize).filter(Boolean);
+  const searching = words.length > 0;
+  const selected = searching ? null : byId(categoryId);
+  const overview = !selected && !searching;
+  const heading = searching ? t('found') : selected ? selected.title[lang] : t('categories');
+  $('#listing-title').textContent = heading;
+  $('.crumb-category').textContent = overview ? '' : '/  ' + heading;
+  $('#cards').hidden = !overview;
+  $('#filters').hidden = !selected;
+  $('#items').hidden = overview;
+  $('#items').dataset.category = selected?.id || '';
+  if (selected) {
+    $('#filters').innerHTML = `<a href="#browse"><svg class="back"><use href="#arrow"/></svg>${t('all')}</a>` +
+      catalog.map(c => `<a href="#${c.id}" ${selected === c ? 'aria-current="page"' : ''}>${c.title[lang]}</a>`).join('');
+  }
+  if (overview) return;
+  const groups = selected ? [selected] : catalog;
+  const cards = groups.flatMap(c => c.items.map((item, index) => {
+    const terms = [...c.title, ...item.name, ...item.description, item.keywords, item.model].map(normalize);
+    if (!words.every(word => terms.some(term => term.includes(word)))) return '';
+    return `<button class="product" data-id="${c.id}" data-index="${index}" aria-haspopup="dialog">
+      <span class="thumbnail"><img class="${item.image || c.cover}" src="${imageSrc(item.image || c.cover)}" alt=""></span>
+      <span class="item-title">${item.name[lang]}</span>
+      <span class="more">${t('details')}${icon}</span>
+    </button>`;
+  })).join('');
+  $('#items').innerHTML = cards || `<div class="empty">${t('empty')} <button id="reset">${t('reset')}</button></div>`;
+}
+
+function showProduct(category, index) {
+  const item = category.items[index];
+  const image = item.image || category.cover;
+  const lighting = category.id === 'lights';
+  const example = lighting || !item.image || ['chock','camera','joystick','climate','tape','dms','excavator-seat','back-support','tall-tank','flat-tank'].includes(image);
+  const zoom = lighting ? `<button type="button" class="zoom-photo" aria-label="${t('zoom')}" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg>
+  </button>` : '';
+  $('.photo').innerHTML = `<img class="${image}" src="${imageSrc(image)}" alt="">
+    ${zoom}
+    ${example ? '<figcaption>' + t('example') + '</figcaption>' : ''}`;
+  $('.dialog-head span').textContent = category.title[lang];
+  $('#product-title').textContent = item.name[lang];
+  $('.product-info p').textContent = item.description[lang];
+  $('.product-info small').textContent = category.id === 'seats' && index < 6 ? t('seatNote') : '';
+  const ref = item.name[lang] + (item.model ? ' (' + item.model + ')' : '');
+  const text = lang ? 'Hello RTC Solution, could you confirm the options and availability for ' + ref + '?' :
+    'Здравствуйте! Меня интересует «' + ref + '». Подскажите, пожалуйста, варианты комплектации и наличие.';
+  $('dialog .wa').href = 'https://wa.me/77473680687?text=' + encodeURIComponent(text);
+  dialog.showModal();
+  $('.dialog-main').scrollTop = 0;
+}
+
+function menu(open) {
+  $('.burger').setAttribute('aria-expanded', open);
+  $('header').classList.toggle('expanded', open);
+}
+document.addEventListener('click', event => {
+  menu(!!event.target.closest('.burger') && !$('header').classList.contains('expanded'));
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && $('header').classList.contains('expanded')) {
+    menu(false);
+    $('.burger').focus();
+  }
+});
+$$('.language button').forEach((button, i) => button.onclick = () => {
+  lang = i;
+  try { localStorage.setItem('rtc-lang', lang); } catch {}
+  render();
+});
+
+if (inCatalog) {
+  search.addEventListener('input', renderListing);
+  $('#items').addEventListener('click', e => {
+    const btn = e.target.closest('.product');
+    if (btn) showProduct(byId(btn.dataset.id), Number(btn.dataset.index));
+    if (e.target.id === 'reset') { search.value = ''; renderListing(); search.focus(); }
+  });
+  const viewer = $('.photo-viewer');
+  viewer.addEventListener('click', () => viewer.close());
+  dialog.addEventListener('click', e => {
+    if (e.target.closest('.zoom-photo')) {
+      const photo = viewer.querySelector('img');
+      photo.src = $('.photo img').src;
+      photo.alt = $('#product-title').textContent;
+      viewer.showModal();
+    }
+    if (e.target === dialog || e.target.closest('.close')) dialog.close();
+  });
+  window.addEventListener('hashchange', () => {
+    if (viewer.open) viewer.close();
+    if (dialog.open) dialog.close();
+    if (location.hash === '#contacts' || location.hash === '#top') return;
+    categoryId = location.hash.slice(1);
+    search.value = '';
+    renderListing();
+    $('#browse').scrollIntoView();
+  });
+} else {
+  $('#prev').onclick = () => setSlide(slide - 1);
+  $('#next').onclick = () => setSlide(slide + 1);
+  let touch;
+  $('.hero').addEventListener('touchstart', e => { touch = e.touches[0]; }, {passive:true});
+  $('.hero').addEventListener('touchend', e => {
+    if (!touch) return;
+    const dx = touch.clientX - e.changedTouches[0].clientX;
+    const dy = touch.clientY - e.changedTouches[0].clientY;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) setSlide(slide + Math.sign(dx));
+    touch = null;
+  });
+}
+render();
+if (!inCatalog && location.hash === '#catalog') location.replace(url('catalog'));

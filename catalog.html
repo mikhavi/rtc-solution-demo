@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог продукции — RTC Solution</title>
+  <meta name="description" content="RTC Solution, Караганда. Сиденья оператора, рабочий свет, системы обзора и топливные баки для спецтехники.">
+  <meta name="theme-color" content="#0a141c">
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="style.css?v=20261224-4">
+  <script defer src="catalog.js"></script>
+  <script defer src="app.js?v=20261224-4"></script>
+</head>
+<body id="top" class="catalog-page">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="whatsapp" viewBox="0 0 24 24">
+      <path d="M3.7 17.2A9.8 9.8 0 1 1 7 20.45L2 22Z"/>
+      <path stroke="none" fill="currentColor" d="M8.13 6.85c-.36 0-.72.2-1.08.62-.36.43-.97 1.12-.97 2.4 0 1.31.95 2.61 1.08 2.79.13.18 1.9 3.04 4.76 4.16 2.39.94 2.92.77 3.45.7.53-.06 1.72-.69 1.96-1.37.24-.68.24-1.26.17-1.38-.07-.12-.25-.18-.53-.32-.29-.14-1.72-.84-1.98-.93-.26-.09-.46-.14-.65.14-.19.29-.73.93-.9 1.12-.16.19-.33.21-.62.07-.29-.14-1.21-.44-2.31-1.42-.85-.76-1.42-1.69-1.58-1.97-.17-.29-.02-.45.12-.59.13-.12.29-.33.43-.5.14-.16.19-.28.29-.47.09-.19.04-.36-.03-.5l-.89-2.14c-.23-.53-.46-.44-.64-.45z"/>
+    </symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="index.html"><img src="assets/logo.svg" alt="RTC Solution"></a>
+      <nav id="nav">
+        <a href="catalog.html" data-t="products">Каталог</a>
+        <a href="index.html#about" data-t="about">О компании</a>
+        <a href="index.html#industries" data-t="industries">Отрасли</a>
+        <a href="#contacts" data-t="contacts">Контакты</a>
+      </nav>
+      <div class="actions">
+        <div class="language"><button lang="ru" aria-label="Русский" aria-pressed="true">RU</button><span>/</span><button lang="en" aria-label="English" aria-pressed="false">EN</button></div>
+        <a class="wa top-wa" href="https://wa.me/77473680687" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#whatsapp"/></svg><span>WhatsApp</span></a>
+        <button class="burger mobile-only" aria-expanded="false" aria-controls="nav" aria-label="Меню"><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+  <main id="catalog">
+    <div class="catalog-banner">
+      <div class="wrap">
+        <div class="crumbs">
+          <a href="index.html" data-t="home">Главная</a>
+          <span>/</span><a href="catalog.html" data-t="products">Каталог</a>
+          <span class="crumb-category"></span>
+        </div>
+        <h1 data-t="catalog">Каталог продукции</h1>
+      </div>
+      <img src="assets/blueprint.webp" alt="">
+    </div>
+    <section class="wrap section" id="browse">
+      <div class="catalog-head">
+        <h2 id="listing-title">Категории</h2>
+        <label class="search"><svg><use href="#search"/></svg><input type="search" autocomplete="off" placeholder="Поиск по каталогу" aria-label="Поиск по каталогу"></label>
+      </div>
+      <div id="cards"></div>
+      <div id="filters"></div>
+      <div id="items" aria-live="polite"></div>
+    </section>
+    <dialog aria-labelledby="product-title">
+      <div class="dialog-head"><span></span><button class="close" aria-label="Закрыть" autofocus><svg><use href="#close"/></svg></button></div>
+      <div class="dialog-main">
+        <figure class="photo"></figure>
+        <div class="product-info">
+          <h2 id="product-title"></h2>
+          <p></p><small></small>
+          <a class="primary wa" target="_blank" rel="noopener"><svg><use href="#whatsapp"/></svg><span data-t="write"></span></a>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="photo-viewer" aria-labelledby="product-title">
+      <button type="button" class="close" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
+      <img alt="">
+    </dialog>
+  </main>
+    <section id="contacts">
+      <div class="wrap contact-grid">
+        <div>
+          <div class="eyebrow"><i></i><span data-t="contacts">Контакты</span></div>
+          <h2 data-t="help"></h2>
+          <p data-t="message"></p>
+          <a class="primary wa" href="https://wa.me/77473680687" target="_blank" rel="noopener"><svg><use href="#whatsapp"/></svg><span data-t="write"></span></a>
+        </div>
+        <div class="details">
+          <div><span data-t="phone"></span>+7 747 368 06 87</div>
+          <div><span data-t="mail"></span><a href="mailto:sales@rtcsolution.kz">sales@rtcsolution.kz</a></div>
+          <div><span data-t="office"></span><span data-t="city"></span></div>
+        </div>
+      </div>
+    </section>
+
+  <footer>
+    <div class="wrap">
+      <a class="logo" href="index.html"><img src="assets/logo.svg" alt="RTC Solution"></a>
+      <span data-t="legal"></span>
+      <a class="up" href="#top" inert><span data-t="up"></span><svg><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>
