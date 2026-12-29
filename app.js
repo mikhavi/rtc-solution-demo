@@ -1,7 +1,7 @@
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const copy = {
-  products: ['Каталог', 'Catalogue'],
+  products: ['Наша продукция', 'Our products'],
   about: ['О компании', 'About us'],
   industries: ['Отрасли', 'Industries'],
   contacts: ['Контакты', 'Contacts'],
@@ -11,9 +11,11 @@ const copy = {
   sub: ['Подбор и поставка оборудования для горнодобывающей, строительной и транспортной отраслей.', 'Equipment selection and supply for mining, construction and transport.'],
   seatIntro: ['Подбираем сиденья по размерам кабины, типу креплений и уровню вибрации.', 'We match seats to cab dimensions, mounting points and vibration levels.'],
   safetyIntro: ['Система предупреждает оператора, когда камера замечает человека за машиной.', 'The system alerts the operator when the rear camera detects a person behind the machine.'],
-  go: ['Перейти в каталог', 'Explore products'],
-  catalog: ['Каталог продукции', 'Product catalogue'],
-  search: ['Поиск по каталогу', 'Search products'],
+  go: ['Смотреть продукцию', 'Explore products'],
+  allProducts: ['Вся продукция', 'All products'],
+  learn: ['Подробнее', 'Learn more'],
+  allTypes: ['Все типы', 'All types'],
+  search: ['Поиск по продукции', 'Search products'],
   empty: ['Ничего не найдено. Попробуйте другое название или модель.', 'No matches. Try another name or model.'],
   reset: ['Сбросить поиск', 'Clear search'],
   home: ['Главная', 'Home'],
@@ -32,11 +34,6 @@ const copy = {
   experienceText: ['Опираемся на опыт инженеров, чтобы повысить эффективность процессов ТОиР на предприятии.', 'We draw on our engineers’ experience to make maintenance and repairs more efficient.'],
   cab: ['Оснащение кабины', 'Cab equipment'],
   safety: ['Обзор и безопасность', 'Visibility and safety'],
-  field: ['Работа в полевых условиях', 'Field operations'],
-  fieldTitle: ['Свет и питание вдали от сети', 'Off-grid lighting and power'],
-  fieldText: ['Выездным бригадам для ночного ремонта мы подбираем светильники на треногах с направленным лучом. Если нужно осветить всю площадку, предлагаем башни с круговым светом. Мобильную световую мачту может установить один человек.', 'For night repairs, we offer directional tripod lights. For larger work sites, we select full-circle lighting towers. A single operator can set up a mobile light tower.'],
-  battery: ['Сменные аккумуляторы позволяют продолжать работу во время зарядки запасного комплекта. Для камер и датчиков на удалённых участках есть автономные мачты с подключением солнечной панели.', 'Swappable batteries keep lights running while the spare set charges. For cameras and sensors at remote sites, we offer stand-alone masts with solar panel connections.'],
-  lighting: ['Фары и освещение', 'Explore work lights'],
   use: ['Отрасли применения', 'Industries we serve'],
   help: ['Подберём оборудование', 'Find the right equipment'],
   message: ['Напишите нам в WhatsApp. Укажите модель техники и задачу, а если нужна замена детали, приложите фото её маркировки.', 'Send us the machine model and your requirements on WhatsApp. For replacement parts, include a photo of the part number.'],
@@ -110,7 +107,7 @@ window.addEventListener('pageshow', updateUpLink);
 updateUpLink();
 
 const icon = '<svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg>';
-const byId = id => catalog.find(category => category.id === id);
+const byId = id => catalog.find(category => category.id === (id === 'accessories' ? 'vision' : id));
 const imageSrc = name => 'assets/catalog/' + name + '.webp';
 const t = key => copy[key][lang];
 const two = number => String(number).padStart(2, '0');
@@ -144,7 +141,7 @@ function setSlide(number) {
 
 function render() {
   document.documentElement.lang = lang ? 'en' : 'ru';
-  document.title = inCatalog ? t('catalog') + ' — RTC Solution' : 'RTC Solution — ' + t('h1') + ' ' + t('h2');
+  document.title = inCatalog ? t('products') + ' — RTC Solution' : 'RTC Solution — ' + t('h1') + ' ' + t('h2');
   $$('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
   $$('.language button').forEach((button, i) => button.setAttribute('aria-pressed', i === lang));
   $('.burger').setAttribute('aria-label', t('menu'));
@@ -166,7 +163,21 @@ function render() {
   } else {
     $('#prev').setAttribute('aria-label',t('previous'));
     $('#next').setAttribute('aria-label',t('next'));
-    $('.field a').href = url('catalog', '#lights');
+    $('.all-products').href = url('catalog');
+    $('.ranges').innerHTML = catalog.map(c => {
+      const link = url('catalog', '#' + c.id);
+      const photo = c.id === 'signals' ? ['red','wired','blue'] : [c.cover];
+      return `<article class="range">
+        <div class="range-art ${c.id}" aria-hidden="true">
+          ${photo.map(img => `<img src="${imageSrc(img)}" alt="" loading="lazy">`).join('')}
+        </div>
+        <div class="range-info">
+          <h3>${c.title[lang]}</h3>
+          <p>${c.intro[lang]}</p>
+          <a class="learn" href="${link}" aria-label="${t('learn')} — ${c.title[lang]}">${t('learn')}<svg><use href="#arrow"/></svg></a>
+        </div>
+      </article>`;
+    }).join('');
     $('.industry-grid').innerHTML = sectors.map(row =>
       `<div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="${row[2]}"/></svg><span>${row[lang]}</span></div>`
     ).join('');
@@ -192,12 +203,24 @@ function renderListing() {
     $('#filters').innerHTML = `<a href="#browse"><svg class="back"><use href="#arrow"/></svg>${t('all')}</a>` +
       catalog.map(c => `<a href="#${c.id}" ${selected === c ? 'aria-current="page"' : ''}>${c.title[lang]}</a>`).join('');
   }
-  if (overview) return;
+  const subgroup = $('#subgroup');
+  const types = selected ? [...new Map(selected.items.filter(i => i.section).map(i => [i.section[0], i.section])).values()] : [];
+  const type = subgroup.dataset.category === selected?.id ? subgroup.value : '';
+  subgroup.hidden = types.length < 2;
+  subgroup.dataset.category = selected?.id || '';
+  subgroup.setAttribute('aria-label',t('allTypes'));
+  subgroup.innerHTML = '<option value="">' + t('allTypes') + '</option>' +
+    types.map(pair => `<option value="${pair[0]}">${pair[lang]}</option>`).join('');
+  subgroup.value = type;
+  if (overview) { $('#items').replaceChildren(); return; }
   const groups = selected ? [selected] : catalog;
   const cards = groups.flatMap(c => c.items.map((item, index) => {
-    const terms = [...c.title, ...item.name, ...item.description, item.keywords, item.model].map(normalize);
+    if (type && item.section?.[0] !== type) return '';
+    const terms = [...c.title, ...(item.section || []), ...item.name, ...item.description, item.keywords, item.model].map(normalize);
     if (!words.every(word => terms.some(term => term.includes(word)))) return '';
-    return `<button class="product" data-id="${c.id}" data-index="${index}" aria-haspopup="dialog">
+    const groupTitle = !searching && !type && item.section && item.section[0] !== c.items[index-1]?.section?.[0]
+      ? `<h3 class="group-title">${item.section[lang]}</h3>` : '';
+    return `${groupTitle}<button class="product" data-id="${c.id}" data-index="${index}" aria-haspopup="dialog">
       <span class="thumbnail"><img class="${item.image || c.cover}" src="${imageSrc(item.image || c.cover)}" alt=""></span>
       <span class="item-title">${item.name[lang]}</span>
       <span class="more">${t('details')}${icon}</span>
@@ -209,9 +232,8 @@ function renderListing() {
 function showProduct(category, index) {
   const item = category.items[index];
   const image = item.image || category.cover;
-  const lighting = category.id === 'lights';
-  const example = lighting || !item.image || ['chock','camera','joystick','climate','tape','dms','excavator-seat','back-support','tall-tank','flat-tank'].includes(image);
-  const zoom = lighting ? `<button type="button" class="zoom-photo" aria-label="${t('zoom')}" aria-haspopup="dialog">
+  const example = !item.image || ['light','ls500-white','pl300','tl200','gd500','pl200','chock','camera','joystick','climate','dms','excavator-seat','back-support','tall-tank','flat-tank'].includes(image);
+  const zoom = item.image ? `<button type="button" class="zoom-photo" aria-label="${t('zoom')}" aria-haspopup="dialog">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg>
   </button>` : '';
   $('.photo').innerHTML = `<img class="${image}" src="${imageSrc(image)}" alt="">
@@ -221,7 +243,7 @@ function showProduct(category, index) {
   $('#product-title').textContent = item.name[lang];
   $('.product-info p').textContent = item.description[lang];
   $('.product-info small').textContent = category.id === 'seats' && index < 6 ? t('seatNote') : '';
-  const ref = item.name[lang] + (item.model ? ' (' + item.model + ')' : '');
+  const ref = item.name[lang] + (item.model && !item.model.includes(' / ') ? ' (' + item.model + ')' : '');
   const text = lang ? 'Hello RTC Solution, could you confirm the options and availability for ' + ref + '?' :
     'Здравствуйте! Меня интересует «' + ref + '». Подскажите, пожалуйста, варианты комплектации и наличие.';
   $('dialog .wa').href = 'https://wa.me/77473680687?text=' + encodeURIComponent(text);
@@ -250,6 +272,7 @@ $$('.language button').forEach((button, i) => button.onclick = () => {
 
 if (inCatalog) {
   search.addEventListener('input', renderListing);
+  $('#subgroup').addEventListener('change', renderListing);
   $('#items').addEventListener('click', e => {
     const btn = e.target.closest('.product');
     if (btn) showProduct(byId(btn.dataset.id), Number(btn.dataset.index));
@@ -260,6 +283,7 @@ if (inCatalog) {
   dialog.addEventListener('click', e => {
     if (e.target.closest('.zoom-photo')) {
       const photo = viewer.querySelector('img');
+      photo.className = $('.photo img').className;
       photo.src = $('.photo img').src;
       photo.alt = $('#product-title').textContent;
       viewer.showModal();

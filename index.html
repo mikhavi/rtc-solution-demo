@@ -5,13 +5,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RTC Solution — Оборудование для спецтехники</title>
-  <meta name="description" content="RTC Solution. Сиденья оператора, рабочий свет, системы обзора и топливные баки для спецтехники.">
+  <meta name="description" content="RTC Solution. Сиденья, проблесковые маяки, фары, системы обзора, мобильное освещение и топливные баки для спецтехники.">
   <meta name="theme-color" content="#0a141c">
   <link rel="icon" href="assets/icon.svg">
   <link rel="preload" as="image" href="assets/hero/haul-drawing.webp">
-  <link rel="stylesheet" href="style.css?v=about-2">
-  <script defer src="catalog.js"></script>
-  <script defer src="app.js?v=about-2"></script>
+  <link rel="stylesheet" href="style.css?v=products-3">
+  <script defer src="catalog.js?v=products-3"></script>
+  <script defer src="app.js?v=products-3"></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -28,7 +28,7 @@
     <div class="wrap bar">
       <a class="logo" href="#top"><img src="assets/logo.svg" alt="RTC Solution"></a>
       <nav id="nav">
-        <a href="catalog.html" data-t="products">Каталог</a>
+        <a href="catalog.html" data-t="products">Наша продукция</a>
         <a href="#about" data-t="about">О компании</a>
         <a href="#industries" data-t="industries">Отрасли</a>
         <a href="#contacts" data-t="contacts">Контакты</a>
@@ -51,7 +51,7 @@
             <p data-t="seatIntro"></p>
             <p data-t="safetyIntro"></p>
           </div>
-          <a href="catalog.html" class="primary"><span data-t="go">Перейти в каталог</span><svg><use href="#arrow"/></svg></a>
+          <a href="catalog.html" class="primary"><span data-t="go">Смотреть продукцию</span><svg><use href="#arrow"/></svg></a>
         </div>
         <div class="scene">
           <img class="current" fetchpriority="high" src="assets/hero/haul-drawing.webp" alt="Карьерный самосвал">
@@ -84,16 +84,18 @@
         <article><h4 data-t="experience"></h4><p data-t="experienceText"></p></article>
       </div>
     </section>
-    <section class="field">
+    <section id="products" class="showcase section">
       <div class="wrap">
-        <img src="assets/hero/field-drawing.webp" loading="lazy" alt="">
-        <div>
-          <div class="eyebrow"><i></i><span data-t="field"></span></div>
-          <h2 data-t="fieldTitle"></h2>
-          <p data-t="fieldText"></p>
-          <p data-t="battery"></p>
-          <a class="inline-link" href="catalog.html#lights"><span data-t="lighting"></span><svg><use href="#arrow"/></svg></a>
+        <div class="showcase-heading">
+          <h2 data-t="products">Наша продукция</h2>
+          <a class="all-products" href="catalog.html"><span data-t="allProducts">Вся продукция</span><svg><use href="#arrow"/></svg></a>
         </div>
+        <svg class="symbols" aria-hidden="true">
+          <clipPath id="product-shape" clipPathUnits="objectBoundingBox">
+            <path d="M.075 0H.72Q.773 0 .813 .064L.96 .336Q1 .409 1 .5T.96 .664L.813 .936Q.773 1 .72 1H.075Q0 1 0 .85V.15Q0 0 .075 0Z"/>
+          </clipPath>
+        </svg>
+        <div class="ranges"></div>
       </div>
     </section>
     <section class="wrap section" id="industries">

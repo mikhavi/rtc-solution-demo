@@ -4,13 +4,13 @@
   <meta name="robots" content="noindex, nofollow">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Каталог продукции — RTC Solution</title>
-  <meta name="description" content="RTC Solution. Сиденья оператора, рабочий свет, системы обзора и топливные баки для спецтехники.">
+  <title>Наша продукция — RTC Solution</title>
+  <meta name="description" content="RTC Solution. Сиденья, проблесковые маяки, фары, системы обзора, мобильное освещение и топливные баки для спецтехники.">
   <meta name="theme-color" content="#0a141c">
   <link rel="icon" href="assets/icon.svg">
-  <link rel="stylesheet" href="style.css?v=about-2">
-  <script defer src="catalog.js"></script>
-  <script defer src="app.js?v=about-2"></script>
+  <link rel="stylesheet" href="style.css?v=products-3">
+  <script defer src="catalog.js?v=products-3"></script>
+  <script defer src="app.js?v=products-3"></script>
 </head>
 <body id="top" class="catalog-page">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -27,7 +27,7 @@
     <div class="wrap bar">
       <a class="logo" href="index.html"><img src="assets/logo.svg" alt="RTC Solution"></a>
       <nav id="nav">
-        <a href="catalog.html" data-t="products">Каталог</a>
+        <a href="catalog.html" data-t="products">Наша продукция</a>
         <a href="index.html#about" data-t="about">О компании</a>
         <a href="index.html#industries" data-t="industries">Отрасли</a>
         <a href="#contacts" data-t="contacts">Контакты</a>
@@ -44,20 +44,21 @@
       <div class="wrap">
         <div class="crumbs">
           <a href="index.html" data-t="home">Главная</a>
-          <span>/</span><a href="catalog.html" data-t="products">Каталог</a>
+          <span>/</span><a href="catalog.html" data-t="products">Наша продукция</a>
           <span class="crumb-category"></span>
         </div>
-        <h1 data-t="catalog">Каталог продукции</h1>
+        <h1 data-t="products">Наша продукция</h1>
       </div>
       <img src="assets/blueprint.webp" alt="">
     </div>
     <section class="wrap section" id="browse">
       <div class="catalog-head">
         <h2 id="listing-title">Категории</h2>
-        <label class="search"><svg><use href="#search"/></svg><input type="search" autocomplete="off" placeholder="Поиск по каталогу" aria-label="Поиск по каталогу"></label>
+        <label class="search"><svg><use href="#search"/></svg><input type="search" autocomplete="off" placeholder="Поиск по продукции" aria-label="Поиск по продукции"></label>
       </div>
       <div id="cards"></div>
       <div id="filters"></div>
+      <select id="subgroup" hidden></select>
       <div id="items" aria-live="polite"></div>
     </section>
     <dialog aria-labelledby="product-title">
