@@ -57,7 +57,7 @@ const sectors = [
   ['Строительство и инфраструктура', 'Construction and infrastructure', 'M2 34h36M6 34V13h8v21m0-24 14-6v30M19 15h4m-4 6h4m-4 6h4m5-10h6v17'],
   ['Нефть и газ', 'Oil and gas', 'M2 34h36M11 34l8-19 8 19m-13-6h10M5 13l29-8 2 6-30 8zM7 19v15m25-22v15m-3 0h6v7'],
   ['Железные и автомобильные дороги', 'Rail and road transport', 'M8 21V10Q8 4 14 4h12q6 0 6 6v11q0 6-6 6H14q-6 0-6-6ZM8 17h24m-12 0V9M8 9h24M15 27l-7 9m17-9 7 9m-20-5h16M14 22h1m10 0h1'],
-  ['Заводы и фабрики', 'Manufacturing', 'M3 34V17l10-6v6l10-6v7l6-4 1-10h4l2 30zM9 24h3m6 0h3m6 0h3M9 29h3m6 0h3m6 0h3'],
+  ['Металлургия и обогащение', 'Metallurgy and mineral processing', 'M3 34V17l10-6v6l10-6v7l6-4 1-10h4l2 30zM9 24h3m6 0h3m6 0h3M9 29h3m6 0h3m6 0h3'],
   ['Спасательные службы', 'Emergency services', 'm20 3 14 5v10c0 9-6 14-14 19C12 32 6 27 6 18V8zM20 12v13m-6.5-6.5h13']
 ];
 const slides = [
