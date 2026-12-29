@@ -5,6 +5,8 @@
   <title>Наша продукция — RTC Solution</title>
   <script>
     const ids = ['seats','lights','signals','mobile','tanks','vision','accessories','contacts'];
-    location.replace('index.html' + location.search + (ids.includes(location.hash.slice(1)) ? location.hash : '#products'));
+    const id = location.hash.slice(1);
+    const page = id === 'signals' ? 'lights' : id === 'accessories' ? 'vision' : id;
+    location.replace(ids.includes(page) && page !== 'contacts' ? page + '.html' + location.search : 'index.html' + location.search + (page === 'contacts' ? '#contacts' : '#products'));
   </script>
 </head><body><a href="index.html#products">Наша продукция</a></body></html>
