@@ -10,9 +10,9 @@
   <meta name="theme-color" content="#0a141c">
   <link rel="icon" href="assets/icon.svg">
   <link rel="preload" as="image" href="assets/hero/haul-drawing.webp">
-  <link rel="stylesheet" href="style.css?v=contacts-6">
-  <script defer src="catalog.js?v=products-3"></script>
-  <script defer src="app.js?v=contacts-6"></script>
+  <link rel="stylesheet" href="style.css?v=slides-1">
+  <script defer src="assets/presentations/shows.js?v=slides-1"></script>
+  <script defer src="app.js?v=slides-1"></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -23,13 +23,12 @@
       <path d="M3.7 17.2A9.8 9.8 0 1 1 7 20.45L2 22Z"/>
       <path stroke="none" fill="currentColor" d="M8.13 6.85c-.36 0-.72.2-1.08.62-.36.43-.97 1.12-.97 2.4 0 1.31.95 2.61 1.08 2.79.13.18 1.9 3.04 4.76 4.16 2.39.94 2.92.77 3.45.7.53-.06 1.72-.69 1.96-1.37.24-.68.24-1.26.17-1.38-.07-.12-.25-.18-.53-.32-.29-.14-1.72-.84-1.98-.93-.26-.09-.46-.14-.65.14-.19.29-.73.93-.9 1.12-.16.19-.33.21-.62.07-.29-.14-1.21-.44-2.31-1.42-.85-.76-1.42-1.69-1.58-1.97-.17-.29-.02-.45.12-.59.13-.12.29-.33.43-.5.14-.16.19-.28.29-.47.09-.19.04-.36-.03-.5l-.89-2.14c-.23-.53-.46-.44-.64-.45z"/>
     </symbol>
-    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
   </svg>
   <header>
     <div class="wrap bar">
       <a class="logo" href="#top"><img src="assets/logo.svg" alt="RTC Solution"></a>
       <nav id="nav">
-        <a href="catalog.html" data-t="products">Наша продукция</a>
+        <a href="#products" data-t="products">Наша продукция</a>
         <a href="#about" data-t="about">О компании</a>
         <a href="#industries" data-t="industries">Отрасли</a>
         <a href="#contacts" data-t="contacts">Контакты</a>
@@ -52,7 +51,7 @@
             <p data-t="seatIntro"></p>
             <p data-t="safetyIntro"></p>
           </div>
-          <a href="catalog.html" class="primary"><span data-t="go">Смотреть продукцию</span><svg><use href="#arrow"/></svg></a>
+          <a href="#products" class="primary"><span data-t="go">Смотреть продукцию</span><svg><use href="#arrow"/></svg></a>
         </div>
         <div class="scene">
           <img class="current" fetchpriority="high" src="assets/hero/haul-drawing.webp" alt="Карьерный самосвал">
@@ -91,7 +90,6 @@
       <div class="wrap">
         <div class="showcase-heading">
           <h2 data-t="products">Наша продукция</h2>
-          <a class="all-products" href="catalog.html"><span data-t="allProducts">Вся продукция</span><svg><use href="#arrow"/></svg></a>
         </div>
         <svg class="symbols" aria-hidden="true">
           <clipPath id="product-shape" clipPathUnits="objectBoundingBox">
@@ -126,6 +124,25 @@
         </div>
       </div>
     </section>
+
+  <dialog class="reader" aria-labelledby="reader-title">
+    <div class="reader-head">
+      <strong id="reader-title"></strong>
+      <a class="pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span data-t="download">Скачать PDF</span></a>
+      <button class="reader-close" type="button" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="reader-content">
+      <div class="screen"></div>
+      <p class="caption"></p>
+    </div>
+    <div class="reader-tools">
+      <button class="page-back" type="button"><svg class="back"><use href="#arrow"/></svg></button>
+      <output aria-live="polite"></output>
+      <input type="range" min="1" step="1">
+      <button class="page-next" type="button"><svg><use href="#arrow"/></svg></button>
+      <button class="expand" type="button"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+    </div>
+  </dialog>
 
   <footer>
     <div class="wrap">

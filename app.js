@@ -12,16 +12,10 @@ const copy = {
   seatIntro: ['Подбираем сиденья по размерам кабины, типу креплений и уровню вибрации.', 'We match seats to cab dimensions, mounting points and vibration levels.'],
   safetyIntro: ['Система предупреждает оператора, когда камера замечает человека за машиной.', 'The system alerts the operator when the rear camera detects a person behind the machine.'],
   go: ['Смотреть продукцию', 'Explore products'],
-  allProducts: ['Вся продукция', 'All products'],
-  learn: ['Подробнее', 'Learn more'],
-  allTypes: ['Все типы', 'All types'],
-  search: ['Поиск по продукции', 'Search products'],
-  empty: ['Ничего не найдено. Попробуйте другое название или модель.', 'No matches. Try another name or model.'],
-  reset: ['Сбросить поиск', 'Clear search'],
-  home: ['Главная', 'Home'],
-  categories: ['Категории', 'Categories'],
-  all: ['Все категории', 'All categories'],
-  found: ['Результаты поиска', 'Search results'],
+  learn: ['Открыть презентацию', 'View presentation'],
+  download: ['Скачать PDF', 'PDF (RU)'],
+  page: ['Номер слайда', 'Slide number'],
+  expand: ['Полный экран', 'Full screen'],
   aboutLabel: ['О нас', 'About us'],
   companyTitle: ['Комплексные решения в транспортной индустрии', 'Integrated solutions for the transport industry'],
   company: ['Команда RTC Solution помогает предприятиям организовать техническое обслуживание и ремонт (ТОиР) так, чтобы оборудование работало эффективнее.', 'The RTC Solution team helps companies improve their maintenance and repair processes so equipment runs more efficiently.'],
@@ -47,10 +41,6 @@ const copy = {
   next: ['Следующий слайд', 'Next slide'],
   menu: ['Меню', 'Menu'],
   close: ['Закрыть', 'Close'],
-  zoom: ['Увеличить фото', 'Enlarge photo'],
-  seatNote: ['Для CAT 777 и 785-7 уточните совместимость по серийному номеру машины.', 'For CAT 777 and 785-7, confirm fit using the machine serial number.'],
-  example: ['Пример исполнения', 'Illustrative example'],
-  details: ['Подробнее', 'View details']
 };
 
 const sectors = [
@@ -85,18 +75,10 @@ const slides = [
 ];
 
 const params = new URLSearchParams(location.search);
-const standalone = !!($('#home') && $('#catalog'));
-const inCatalog = standalone ? params.get('page') === 'catalog' : !!$('#catalog');
-if (standalone) {
-  $(inCatalog ? '#home' : '#catalog').remove();
-  document.body.classList.toggle('catalog-page', inCatalog);
-}
 let lang = 0;
 try { lang = localStorage.getItem('rtc-lang') === '1' ? 1 : 0; } catch {}
 if (location.protocol === 'file:' && params.has('lang')) lang = Number(params.get('lang') === 'en');
 let slide = 0;
-const dialog = $('dialog');
-const search = $('.search input');
 const upLink = $('.up');
 function updateUpLink() {
   const onFirstScreen = window.scrollY < window.innerHeight;
@@ -107,20 +89,8 @@ window.addEventListener('resize', updateUpLink);
 window.addEventListener('pageshow', updateUpLink);
 updateUpLink();
 
-const icon = '<svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg>';
-const byId = id => catalog.find(category => category.id === (id === 'accessories' ? 'vision' : id));
-const imageSrc = name => 'assets/catalog/' + name + '.webp';
 const t = key => copy[key][lang];
 const two = number => String(number).padStart(2, '0');
-
-// File URLs may use separate storage per page. Carry the language across links.
-function url(page, hash = '') {
-  const args = new URLSearchParams();
-  if (standalone && page === 'catalog') args.set('page', 'catalog');
-  if (location.protocol === 'file:') args.set('lang', lang ? 'en' : 'ru');
-  const file = standalone ? location.pathname.split('/').pop() : page + '.html';
-  return file + (args.size ? '?' + args : '') + hash;
-}
 
 function setSlide(number) {
   slide = (number + slides.length) % slides.length;
@@ -134,7 +104,9 @@ function setSlide(number) {
   for (const [key, text] of Object.entries({tag:current.tag, h1:current.first, h2:current.second, go:current.action})) {
     $('.copy [data-t="' + key + '"]').textContent = text[lang];
   }
-  $('.copy a').href = url('catalog', current.category ? '#' + current.category : '');
+  $('.copy a').href = '#' + (current.category || 'products');
+  if (current.category) $('.copy a').setAttribute('aria-haspopup','dialog');
+  else $('.copy a').removeAttribute('aria-haspopup');
   $('.progress b').textContent = two(slide + 1);
   $('.progress i').style.transform = 'translateX(' + slide * 100 + '%)';
   $('.vehicle').textContent = current.name[lang];
@@ -142,114 +114,30 @@ function setSlide(number) {
 
 function render() {
   document.documentElement.lang = lang ? 'en' : 'ru';
-  document.title = inCatalog ? t('products') + ' — RTC Solution' : 'RTC Solution — ' + t('h1') + ' ' + t('h2');
+  document.title = 'RTC Solution — ' + t('h1') + ' ' + t('h2');
   $$('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
   $$('.language button').forEach((button, i) => button.setAttribute('aria-pressed', i === lang));
   $('.burger').setAttribute('aria-label', t('menu'));
-  $$('a.logo').forEach(a => a.href = inCatalog ? url('index') : '#top');
-  for (const key of ['about','industries']) {
-    $('nav [data-t="'+key+'"]').href = inCatalog ? url('index','#'+key) : '#'+key;
-  }
-  $('nav [data-t="products"]').href = url('catalog');
-  if (inCatalog) {
-    $('.crumbs a:first-child').href = url('index');
-    $('.crumbs a[data-t="products"]').href = url('catalog');
-    search.placeholder = t('search');
-    search.setAttribute('aria-label', t('search'));
-    $$('.close').forEach(button => button.setAttribute('aria-label',t('close')));
-    $('#cards').innerHTML = catalog.map(c =>
-      `<a class="card" href="#${c.id}"><img src="${imageSrc(c.cover)}" alt=""><span>${c.title[lang]}</span>${icon}</a>`
-    ).join('');
-    renderListing();
-  } else {
-    $('#prev').setAttribute('aria-label',t('previous'));
-    $('#next').setAttribute('aria-label',t('next'));
-    $('.all-products').href = url('catalog');
-    $('.ranges').innerHTML = catalog.map(c => {
-      const link = url('catalog', '#' + c.id);
-      const photo = c.id === 'signals' ? ['red','wired','blue'] : [c.cover];
-      return `<article class="range">
-        <div class="range-art ${c.id}" aria-hidden="true">
-          ${photo.map(img => `<img src="${imageSrc(img)}" alt="" loading="lazy">`).join('')}
-        </div>
-        <div class="range-info">
-          <h3>${c.title[lang]}</h3>
-          <p>${c.intro[lang]}</p>
-          <a class="learn" href="${link}" aria-label="${t('learn')} — ${c.title[lang]}">${t('learn')}<svg><use href="#arrow"/></svg></a>
-        </div>
-      </article>`;
-    }).join('');
-    $('.industry-grid').innerHTML = sectors.map(row =>
-      `<div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="${row[2]}"/></svg><span>${row[lang]}</span></div>`
-    ).join('');
-    setSlide(slide);
-  }
-}
-
-let categoryId = location.hash.slice(1);
-function renderListing() {
-  const normalize = str => str.toLowerCase().replace(/ё/g, 'е').replace(/[\s-]+/g, '');
-  const words = search.value.split(/\s+/).map(normalize).filter(Boolean);
-  const searching = words.length > 0;
-  const selected = searching ? null : byId(categoryId);
-  const overview = !selected && !searching;
-  const heading = searching ? t('found') : selected ? selected.title[lang] : t('categories');
-  $('#listing-title').textContent = heading;
-  $('.crumb-category').textContent = overview ? '' : '/  ' + heading;
-  $('#cards').hidden = !overview;
-  $('#filters').hidden = !selected;
-  $('#items').hidden = overview;
-  $('#items').dataset.category = selected?.id || '';
-  if (selected) {
-    $('#filters').innerHTML = `<a href="#browse"><svg class="back"><use href="#arrow"/></svg>${t('all')}</a>` +
-      catalog.map(c => `<a href="#${c.id}" ${selected === c ? 'aria-current="page"' : ''}>${c.title[lang]}</a>`).join('');
-  }
-  const subgroup = $('#subgroup');
-  const types = selected ? [...new Map(selected.items.filter(i => i.section).map(i => [i.section[0], i.section])).values()] : [];
-  const type = subgroup.dataset.category === selected?.id ? subgroup.value : '';
-  subgroup.hidden = types.length < 2;
-  subgroup.dataset.category = selected?.id || '';
-  subgroup.setAttribute('aria-label',t('allTypes'));
-  subgroup.innerHTML = '<option value="">' + t('allTypes') + '</option>' +
-    types.map(pair => `<option value="${pair[0]}">${pair[lang]}</option>`).join('');
-  subgroup.value = type;
-  if (overview) { $('#items').replaceChildren(); return; }
-  const groups = selected ? [selected] : catalog;
-  const cards = groups.flatMap(c => c.items.map((item, index) => {
-    if (type && item.section?.[0] !== type) return '';
-    const terms = [...c.title, ...(item.section || []), ...item.name, ...item.description, item.keywords, item.model].map(normalize);
-    if (!words.every(word => terms.some(term => term.includes(word)))) return '';
-    const groupTitle = !searching && !type && item.section && item.section[0] !== c.items[index-1]?.section?.[0]
-      ? `<h3 class="group-title">${item.section[lang]}</h3>` : '';
-    return `${groupTitle}<button class="product" data-id="${c.id}" data-index="${index}" aria-haspopup="dialog">
-      <span class="thumbnail"><img class="${item.image || c.cover}" src="${imageSrc(item.image || c.cover)}" alt=""></span>
-      <span class="item-title">${item.name[lang]}</span>
-      <span class="more">${t('details')}${icon}</span>
-    </button>`;
-  })).join('');
-  $('#items').innerHTML = cards || `<div class="empty">${t('empty')} <button id="reset">${t('reset')}</button></div>`;
-}
-
-function showProduct(category, index) {
-  const item = category.items[index];
-  const image = item.image || category.cover;
-  const example = !item.image || ['light','ls500-white','pl300','tl200','gd500','pl200','chock','camera','joystick','climate','dms','excavator-seat','back-support','tall-tank','flat-tank'].includes(image);
-  const zoom = item.image ? `<button type="button" class="zoom-photo" aria-label="${t('zoom')}" aria-haspopup="dialog">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg>
-  </button>` : '';
-  $('.photo').innerHTML = `<img class="${image}" src="${imageSrc(image)}" alt="">
-    ${zoom}
-    ${example ? '<figcaption>' + t('example') + '</figcaption>' : ''}`;
-  $('.dialog-head span').textContent = category.title[lang];
-  $('#product-title').textContent = item.name[lang];
-  $('.product-info p').textContent = item.description[lang];
-  $('.product-info small').textContent = category.id === 'seats' && index < 6 ? t('seatNote') : '';
-  const ref = item.name[lang] + (item.model && !item.model.includes(' / ') ? ' (' + item.model + ')' : '');
-  const text = lang ? 'Hello RTC Solution, could you confirm the options and availability for ' + ref + '?' :
-    'Здравствуйте! Меня интересует «' + ref + '». Подскажите, пожалуйста, варианты комплектации и наличие.';
-  $('dialog .wa').href = 'https://wa.me/77473680687?text=' + encodeURIComponent(text);
-  dialog.showModal();
-  $('.dialog-main').scrollTop = 0;
+  $('#prev').setAttribute('aria-label',t('previous'));
+  $('#next').setAttribute('aria-label',t('next'));
+  $('.ranges').innerHTML = presentations.map(c => {
+    const photos = c.id==='lights' ? ['heavy','compact'] : [c.cover];
+    const action = lang && c.id==='lights' ? 'View presentation (RU)' : t('learn');
+    return `<article class="range">
+      <div class="range-art ${c.id}" aria-hidden="true">
+        ${photos.map(img=>`<img src="${picture(img)}" alt="" loading="lazy">`).join('')}
+      </div>
+      <div class="range-info">
+        <h3>${c.title[lang]}</h3>
+        <p>${c.intro[lang]}</p>
+        <a class="learn" href="#${c.id}" aria-haspopup="dialog" aria-label="${action} — ${c.title[lang]}">${action}<svg><use href="#arrow"/></svg></a>
+      </div>
+    </article>`;
+  }).join('');
+  $('.industry-grid').innerHTML = sectors.map(row =>
+    `<div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="${row[2]}"/></svg><span>${row[lang]}</span></div>`
+  ).join('');
+  setSlide(slide);
 }
 
 function menu(open) {
@@ -271,36 +159,6 @@ $$('.language button').forEach((button, i) => button.onclick = () => {
   render();
 });
 
-if (inCatalog) {
-  search.addEventListener('input', renderListing);
-  $('#subgroup').addEventListener('change', renderListing);
-  $('#items').addEventListener('click', e => {
-    const btn = e.target.closest('.product');
-    if (btn) showProduct(byId(btn.dataset.id), Number(btn.dataset.index));
-    if (e.target.id === 'reset') { search.value = ''; renderListing(); search.focus(); }
-  });
-  const viewer = $('.photo-viewer');
-  viewer.addEventListener('click', () => viewer.close());
-  dialog.addEventListener('click', e => {
-    if (e.target.closest('.zoom-photo')) {
-      const photo = viewer.querySelector('img');
-      photo.className = $('.photo img').className;
-      photo.src = $('.photo img').src;
-      photo.alt = $('#product-title').textContent;
-      viewer.showModal();
-    }
-    if (e.target === dialog || e.target.closest('.close')) dialog.close();
-  });
-  window.addEventListener('hashchange', () => {
-    if (viewer.open) viewer.close();
-    if (dialog.open) dialog.close();
-    if (location.hash === '#contacts' || location.hash === '#top') return;
-    categoryId = location.hash.slice(1);
-    search.value = '';
-    renderListing();
-    $('#browse').scrollIntoView();
-  });
-} else {
   $('#prev').onclick = () => setSlide(slide - 1);
   $('#next').onclick = () => setSlide(slide + 1);
   let touch;
@@ -312,6 +170,128 @@ if (inCatalog) {
     if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) setSlide(slide + Math.sign(dx));
     touch = null;
   });
+
+const folder = 'assets/presentations/';
+function media(file) { return folder + file; }
+const picture = name => media(name + '.webp');
+const reader = $('.reader');
+const screenBox = $('.screen');
+const scrub = $('.reader-tools input');
+const fromHash = () => {
+  const key = location.hash.slice(1);
+  return presentations.find(show => show.id === (key === 'signals' ? 'lights' : key === 'accessories' ? 'vision' : key));
+};
+let activeShow;
+let pageIndex = 0;
+
+function sheet(show, n, l) {
+  const page = show.pages[n];
+  if (page.art) return `<img class="original" src="${picture(page.art)}" alt="${page.heading[l]}">`;
+  const cover = page.type === 'cover';
+  const end = page.type === 'contacts';
+  const brand = '<div class="stamp">RTC SOLUTION</div>';
+  const pageNo = n ? `<span class="folio">${n+1}</span>` : '';
+  let content;
+  if (cover || end) {
+    const message = end
+      ? `<h2>${copy.contacts[l]}</h2><p>${show.request[l]}</p>
+         <div class="business">+7 747 368 06 87<br>sales@rtcsolution.kz</div>`
+      : `<h2>${show.heading[l]}</h2><ul>${show.topics.map(item=>`<li>${item[l]}</li>`).join('')}</ul>`;
+    content = `<div class="opening"><div>${message}</div><img src="${picture(show.cover)}" alt=""></div>`;
+  } else {
+    const items = page.features.map(item => {
+      const title = item.name[l] !== page.heading[l] ? `<h3>${item.name[l]}</h3>` : '';
+      return `<section class="feature"><div class="plate ${item.pic}"><img src="${picture(item.pic)}" alt="${item.name[l]}"></div>
+        <div>${title}<p>${item.text[l]}</p></div></section>`;
+    }).join('');
+    content = `<h2>${page.heading[l]}</h2><div class="features count-${page.features.length}">${items}</div>
+      ${page.note ? `<div class="footnote">${page.note[l]}</div>` : ''}`;
+  }
+  return `<article class="sheet ${page.type || 'content'}" style="background-image:url('${picture(page.type ? 'cover' : 'body')}')">${brand}${content}${pageNo}</article>`;
 }
+
+function drawPage(index) {
+  const total = activeShow.pages.length;
+  pageIndex = Math.max(0,Math.min(total-1,index));
+  const page = activeShow.pages[pageIndex];
+  screenBox.innerHTML = sheet(activeShow,pageIndex,lang);
+  $('.caption').textContent = page.art ? page.heading[lang] : '';
+  $('.reader-content').scrollTop = 0;
+  $('.reader-tools output').textContent = (pageIndex+1)+' / '+total;
+  scrub.max = total;
+  scrub.value = pageIndex+1;
+  $('.page-back').disabled = !pageIndex;
+  $('.page-next').disabled = pageIndex===total-1;
+  $('.reader-tools output').setAttribute('aria-label',page.heading?.[lang] || activeShow.title[lang]);
+}
+
+function syncReader() {
+  const show = fromHash();
+  if (!show) {
+    if (reader.open) reader.close();
+    return;
+  }
+  activeShow = show;
+  $('#reader-title').textContent = show.title[lang];
+  const file = show.id+'.pdf';
+  $('.pdf').href = media(file);
+  $('.pdf').download = 'RTC-Solution-'+file;
+  $('.page-back').setAttribute('aria-label',t('previous'));
+  $('.page-next').setAttribute('aria-label',t('next'));
+  $('.reader-close').setAttribute('aria-label',t('close'));
+  $('.expand').setAttribute('aria-label',t('expand'));
+  scrub.setAttribute('aria-label',t('page'));
+  drawPage(0);
+  if (!reader.open) reader.showModal();
+}
+function dismiss() {
+  if (document.fullscreenElement===reader) document.exitFullscreen().catch(()=>{});
+  reader.classList.remove('wide');
+  if (reader.open) reader.close();
+  if (history.state?.presentation) history.back();
+  else if (fromHash()) {
+    history.replaceState(null,'','#products');
+    $('#products').scrollIntoView({behavior:'instant'});
+  }
+}
+document.addEventListener('click',e=>{
+  const link=e.target.closest('a[aria-haspopup="dialog"]');
+  if (!link || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button) return;
+  e.preventDefault();
+  history.pushState({presentation:true},'',link.hash);
+  syncReader();
+});
+window.addEventListener('hashchange',syncReader);
+reader.addEventListener('cancel',e=>{ e.preventDefault(); dismiss(); });
+reader.addEventListener('click',e=>{if(e.target===reader) dismiss()});
+$('.reader-close').onclick=dismiss;
+$('.page-back').onclick=()=>drawPage(pageIndex-1);
+$('.page-next').onclick=()=>drawPage(pageIndex+1);
+scrub.oninput=()=>drawPage(Number(scrub.value)-1);
+document.addEventListener('keydown',e=>{
+  if(!reader.open || e.target===scrub) return;
+  const target={ArrowLeft:pageIndex-1,ArrowRight:pageIndex+1,Home:0,End:activeShow.pages.length-1}[e.key];
+  if(typeof target==='number'){ e.preventDefault();drawPage(target); }
+});
+$('.expand').onclick=async()=>{
+  try {
+    if(document.fullscreenElement) await document.exitFullscreen();
+    else await reader.requestFullscreen();
+  } catch {reader.classList.toggle('wide');}
+};
+let finger;
+$('.reader-content').addEventListener('touchstart',e=>{
+  finger=e.touches.length===1 ? e.touches[0] : null;
+},{passive:true});
+$('.reader-content').addEventListener('touchend',e=>{
+  if(!finger || window.visualViewport?.scale>1) return;
+  const dx=finger.clientX-e.changedTouches[0].clientX;
+  const dy=finger.clientY-e.changedTouches[0].clientY;
+  if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.4) drawPage(pageIndex+Math.sign(dx));
+  finger=null;
+},{passive:true});
+
+
 render();
-if (!inCatalog && location.hash === '#catalog') location.replace(url('catalog'));
+if (location.hash === '#catalog' || (params.get('page') === 'catalog' && !location.hash)) location.replace('#products');
+syncReader();
