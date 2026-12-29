@@ -41,7 +41,7 @@ header {position:absolute;inset:0 0 auto;z-index:5;color:white;border-bottom:1px
 .logo {display: block;width: clamp(148px,11.8vw,187px);flex:none}
 .logo img {width:100%;filter: brightness(1.12)}
 nav {gap: clamp(28px, 3.05vw, 58px);font-size: clamp(14px,1.05vw,18px);font-weight: 500}
-nav a:hover, .language button:hover, .language button[aria-pressed=true], footer a:hover, .details a:hover {color:var(--mint)}
+nav a:hover, .language button:hover, .language button[aria-pressed=true], footer a:hover {color:var(--mint)}
 .actions {gap: clamp(22px,2.35vw,42px)}
 .language {gap: 9px;font-size: 14px;font-weight: 600}
 .language span {color:#ffffff65;font-weight:400}
@@ -130,7 +130,10 @@ h2 {font-size:clamp(36px,3.2vw,60px);font-weight:750;line-height:1.15;letter-spa
 .industry-grid svg {width:45px;height:45px;stroke-width:1.55;color:var(--teal)}
 #contacts,footer {background:#0b1720;color:white}
 .contact-grid {display:grid;grid-template-columns:1.35fr 1fr;gap:12%;padding-block:clamp(58px,5.5vw,103px)}
-.contact-grid .primary {margin-top:16px}
+.contact-actions {display:flex;flex-wrap:wrap;gap:14px;width:fit-content;max-width:100%;padding-top:16px}
+.contact-actions .primary {flex:auto;white-space:nowrap}
+.email-action {background:transparent;border:1px solid var(--mint);color:var(--mint)}
+.email-action:hover {background:var(--mint);color:#061c20}
 .details {display:grid}
 .details>div {display:grid;align-content:center;gap:8px;padding:18px 0;font-size:clamp(20px,1.65vw,30px);letter-spacing:-.03em}
 .details>div+div {border-top:1px solid #ffffff2e}
@@ -242,7 +245,7 @@ dialog::backdrop {background:#06121dc2;backdrop-filter:blur(6px)}
   .industry-grid svg {width:36px;height:36px}
   #industries {padding-bottom:28px}
   .contact-grid {display:block;padding-block:42px 22px}
-  .contact-grid .primary {margin-top:8px}
+  .contact-actions {padding-top:8px;gap:12px}
   .details {margin-top:25px}
   .details>div {font-size:19px}
   footer .wrap {display:grid;gap:15px;grid-template-columns:1fr auto;padding:24px 0}
