@@ -9,6 +9,8 @@ const copy = {
   h1: ['Оборудование', 'Equipment for'],
   h2: ['для спецтехники', 'heavy machinery'],
   sub: ['Подбор и поставка оборудования для горнодобывающей, строительной и транспортной отраслей Казахстана.', 'Equipment selection and supply for mining, construction and transport across Kazakhstan.'],
+  seatIntro: ['Подбираем сиденья по размерам кабины, типу креплений и уровню вибрации.', 'We match seats to cab dimensions, mounting points and vibration levels.'],
+  safetyIntro: ['Система предупреждает оператора, когда камера замечает человека за машиной.', 'The system alerts the operator when the rear camera detects a person behind the machine.'],
   go: ['Перейти в каталог', 'Explore products'],
   catalog: ['Каталог продукции', 'Product catalogue'],
   search: ['Поиск по каталогу', 'Search products'],
@@ -60,9 +62,26 @@ const sectors = [
   ['Спасательные службы', 'Emergency services', 'm20 3 14 5v10c0 9-6 14-14 19C12 32 6 27 6 18V8zM20 12v13m-6.5-6.5h13']
 ];
 const slides = [
-  {name: ['Карьерный самосвал', 'Mining haul truck'], spots: [['lights', 72, 44.3], ['seats', 72, 24], ['vision', 88, 45]]},
-  {name: ['Гусеничный экскаватор', 'Crawler excavator'], spots: [['lights', 85.15, 28.5], ['seats', 84, 42], ['vision', 90, 48]]},
-  {name: ['Фронтальный погрузчик', 'Wheel loader'], spots: [['lights', 75, 19], ['seats', 81, 31], ['vision', 90, 38]]}
+  {
+    name: ['Карьерный самосвал', 'Mining haul truck'],
+    tag: copy.tag, first: copy.h1, second: copy.h2, action: copy.go
+  },
+  {
+    name: ['Сиденье на подвеске', 'Suspension seat'],
+    alt: ['Сиденье с подлокотниками и подвеской в кабине спецтехники', 'Suspension seat with armrests inside a machine cab'],
+    tag: copy.cab,
+    first: ['Сиденья для', 'Heavy equipment'],
+    second: ['операторов', 'seating'],
+    action: ['Смотреть сиденья', 'Explore seats'], category: 'seats'
+  },
+  {
+    name: ['Обнаружение людей', 'Pedestrian detection'],
+    alt: ['Камера заднего вида трактора выделяет рамкой работника в каске', 'A detection box highlights a worker behind the tractor in the rear camera’s field of view'],
+    tag: copy.safety,
+    first: ['Контроль', 'Blind spot'],
+    second: ['слепых зон', 'monitoring'],
+    action: ['Системы обзора', 'Explore safety systems'], category: 'vision'
+  }
 ];
 
 const params = new URLSearchParams(location.search);
@@ -105,13 +124,20 @@ function url(page, hash = '') {
 
 function setSlide(number) {
   slide = (number + slides.length) % slides.length;
-  $$('.scene img').forEach((image, i) => image.classList.toggle('current', slide === i));
+  const current = slides[slide];
+  $$('.scene img').forEach((image, i) => {
+    image.classList.toggle('current', slide === i);
+    image.setAttribute('aria-hidden', i !== slide);
+    image.alt = (slides[i].alt || slides[i].name)[lang];
+  });
+  $$('.hero-descriptions p').forEach((p, i) => p.classList.toggle('current', slide === i));
+  for (const [key, text] of Object.entries({tag:current.tag, h1:current.first, h2:current.second, go:current.action})) {
+    $('.copy [data-t="' + key + '"]').textContent = text[lang];
+  }
+  $('.copy a').href = url('catalog', current.category ? '#' + current.category : '');
   $('.progress b').textContent = two(slide + 1);
   $('.progress i').style.transform = 'translateX(' + slide * 100 + '%)';
-  $('.vehicle').textContent = slides[slide].name[lang];
-  $('.spots').innerHTML = slides[slide].spots.map(([id, x, y]) =>
-    `<a href="${url('catalog','#'+id)}" style="left:${x}%;top:${y}%" class="spot ${x > 80 ? 'left' : ''}" aria-label="${byId(id).title[lang]}"><span>${byId(id).title[lang]}</span></a>`
-  ).join('');
+  $('.vehicle').textContent = current.name[lang];
 }
 
 function render() {
@@ -138,7 +164,6 @@ function render() {
   } else {
     $('#prev').setAttribute('aria-label',t('previous'));
     $('#next').setAttribute('aria-label',t('next'));
-    $('.copy a').href = url('catalog');
     $('.field a').href = url('catalog', '#lights');
     $('.industry-grid').innerHTML = sectors.map(row =>
       `<div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="${row[2]}"/></svg><span>${row[lang]}</span></div>`

@@ -8,10 +8,10 @@
   <meta name="description" content="RTC Solution, Караганда. Сиденья оператора, рабочий свет, системы обзора и топливные баки для спецтехники.">
   <meta name="theme-color" content="#0a141c">
   <link rel="icon" href="assets/icon.svg">
-  <link rel="preload" as="image" href="assets/hero/truck.webp">
-  <link rel="stylesheet" href="style.css?v=20261224-4">
+  <link rel="preload" as="image" href="assets/hero/haul-drawing.webp">
+  <link rel="stylesheet" href="style.css?v=drawings-1">
   <script defer src="catalog.js"></script>
-  <script defer src="app.js?v=20261224-5"></script>
+  <script defer src="app.js?v=drawings-1"></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -43,18 +43,21 @@
   </header>
   <main id="home">
     <section class="hero" aria-labelledby="headline">
-      <div class="scene">
-        <img class="current" fetchpriority="high" src="assets/hero/truck.webp" alt="">
-        <img fetchpriority="low" src="assets/hero/excavator.webp" alt="">
-        <img fetchpriority="low" src="assets/hero/loader.webp" alt="">
-        <div class="spots"></div>
-      </div>
       <div class="wrap hero-content">
         <div class="copy">
           <div class="eyebrow"><i></i><span data-t="tag">Промышленные решения</span></div>
           <h1 id="headline"><span data-t="h1">Оборудование</span><br><span data-t="h2">для спецтехники</span></h1>
-          <p data-t="sub">Подбираем и поставляем оборудование для горнодобывающей, строительной и транспортной отраслей Казахстана.</p>
+          <div class="hero-descriptions">
+            <p class="current" data-t="sub">Подбор и поставка оборудования для горнодобывающей, строительной и транспортной отраслей Казахстана.</p>
+            <p data-t="seatIntro"></p>
+            <p data-t="safetyIntro"></p>
+          </div>
           <a href="catalog.html" class="primary"><span data-t="go">Перейти в каталог</span><svg><use href="#arrow"/></svg></a>
+        </div>
+        <div class="scene">
+          <img class="current" fetchpriority="high" src="assets/hero/haul-drawing.webp" alt="Карьерный самосвал">
+          <img fetchpriority="low" src="assets/hero/seat-drawing.webp" alt="" aria-hidden="true">
+          <img fetchpriority="low" src="assets/hero/safety-drawing.webp" alt="" aria-hidden="true">
         </div>
         <div class="controls">
           <div class="arrows">
@@ -87,7 +90,7 @@
     </section>
     <section class="field">
       <div class="wrap">
-        <img src="assets/field-hd.webp" loading="lazy" alt="">
+        <img src="assets/hero/field-drawing.webp" loading="lazy" alt="">
         <div>
           <div class="eyebrow"><i></i><span data-t="field"></span></div>
           <h2 data-t="fieldTitle"></h2>

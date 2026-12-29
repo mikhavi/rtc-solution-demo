@@ -51,42 +51,39 @@ nav a:hover, .language button:hover, .language button[aria-pressed=true], footer
 .top-wa svg {color:#65dfcb}
 .top-wa:hover {background:#163c42}
 .hero {
-  position:relative;
-  isolation:isolate;
-  background:#0a1621;
-  overflow:hidden;
-  color:white;
-  --hero: clamp(600px, 49vw, 922px);
-  --frame: max(100%,1150px);
+  position:relative;isolation:isolate;overflow:hidden;color:white;
+  background:radial-gradient(ellipse at 73% 48%,#043440 0%,#071d29 38%,#081620 74%);
+  --hero:clamp(600px,49vw,922px)
 }
-.scene {position:absolute;width:var(--frame);aspect-ratio: 2.25;right:0;bottom:0;z-index:-1}
-.scene img {position:absolute;width:100%;inset:0;opacity:0;transition:opacity .65s;mask-image:linear-gradient(to bottom, transparent,black 15%)}
+.hero::before {
+  content:"";position:absolute;inset:var(--bar) 0 0;z-index:-1;
+  background-image:linear-gradient(#62e3ce0a 1px,transparent 1px),linear-gradient(90deg,#62e3ce0a 1px,transparent 1px);
+  background-size:clamp(32px,3vw,56px) clamp(32px,3vw,56px);
+  mask-image:linear-gradient(100deg,transparent,#000 64%,transparent)
+}
+.hero-content {
+  min-height:var(--hero);padding-top:var(--bar);display:grid;align-items:center;
+  grid-template-columns:49% 51%;grid-template-rows:1fr auto
+}
+.copy {position:relative;z-index:1;padding-block:44px 38px}
+.scene {
+  position:relative;aspect-ratio:4/3;width:114%;margin-left:-7%;pointer-events:none;
+  mask-image:linear-gradient(90deg,transparent,black 9%,black 94%,transparent)
+}
+.scene img {
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  opacity:0;transition:opacity .48s ease;mask-image:linear-gradient(transparent,black 8%,black 89%,transparent)
+}
+.scene img:nth-child(2) {
+  inset:5% 2%;width:96%;height:90%;
+  mask-image:radial-gradient(ellipse 66% 90% at 53% 50%,black 55%,transparent 95%),
+    linear-gradient(transparent,black 3%,black 94%,transparent);
+  mask-composite:intersect
+}
 .scene .current {opacity:1}
-.scene::after {
-  content:"";position:absolute;inset:-100% 0 0;pointer-events:none;
-  background:linear-gradient(90deg,rgba(4,14,22,.88),rgba(5,15,24,.67) 29%,rgba(7,15,23,.24) 49%,transparent 68%),
-    linear-gradient(0deg,rgba(4,10,15,.73),transparent 15%,transparent 39%,rgba(4,12,18,.34) 50%);
-}
-.spots {position:absolute;inset:0;z-index:1}
-.spot {
-  position:absolute;display:grid;place-items:center;
-  width:32px;height:32px;transform:translate(-50%,-50%);border-radius:50%;
-  color:white;background:#23b39f;border:1px solid #bafff2;
-  box-shadow:0 0 0 7px #66e5d448,0 1px 10px #002a25a6;
-}
-.spot::before,.spot::after {content:"";width:14px;height:2px;background:currentColor;grid-area:1/1;border-radius:3px}
-.spot::after {transform:rotate(90deg)}
-.spot span {
-  position:absolute;bottom:calc(100% + 14px);white-space:nowrap;
-  background:#071921ed;color:#fff;border-radius:6px;font-size:14px;font-weight:500;
-  padding:11px 15px;pointer-events:none;transform:translateY(6px);opacity:0;transition:.2s
-}
-.spot.left span {right:-20px}
-.spot:is(:hover,:focus-visible) {z-index:2;background:#0b8678;box-shadow:0 0 0 10px #6aedda52}
-.spot:is(:hover,:focus-visible) span {opacity:1;transform:none}
-.hero-content {min-height:var(--hero);padding-top:var(--bar);display:flex;flex-direction:column;pointer-events:none}
-.hero-content a,.hero-content button {pointer-events:auto}
-.copy {margin-block:auto;padding-block:44px 38px;max-width:51%}
+.hero-descriptions {display:grid}
+.hero-descriptions p {grid-area:1/1;visibility:hidden}
+.hero-descriptions .current {visibility:visible}
 .eyebrow {gap:17px;font-size:clamp(11px,.85vw,15px);font-weight:650;letter-spacing:.16em;text-transform:uppercase;color:#6edaca}
 .eyebrow i {width:5px;height:15px;display:block;transform:skewX(-22deg);background:currentColor;box-shadow:8px 0 currentColor,16px 0 currentColor;margin:0 17px 0 3px}
 h1,h2,h3,.card {font-family:Manrope, Inter, sans-serif}
@@ -97,7 +94,7 @@ h1 {font-size:clamp(48px,5vw,90px);line-height:1.075;font-weight:750;letter-spac
 .copy .primary:hover svg {translate:4px 0}
 .primary svg {transition:translate .2s}
 .primary:hover {background:#71decd}
-.controls {padding-bottom:clamp(28px,2.6vw,52px);gap:28px}
+.controls {grid-column:1/-1;padding-bottom:clamp(28px,2.6vw,52px);gap:28px}
 .arrows {gap:12px}
 .arrows button,.close {border-radius:50%;border:1px solid #ffffff80;width:46px;height:46px;display:grid;place-items:center}
 .arrows button:hover {border-color:var(--mint);background:#1e6259aa}
@@ -169,24 +166,15 @@ dialog[open] {display:flex;flex-direction:column}
 dialog::backdrop {background:#06121dc2;backdrop-filter:blur(6px)}
 .close {width:40px;height:40px;background:#f0f3f4;flex:none}
 .close:hover {background:#e5ebed}
-.spots {pointer-events:none}
-.spot {pointer-events:auto}
-@media (min-width:1882px) {
-  .scene {width:1881px;right:50%;transform:translateX(50%)}
-  .hero {--bar:106px}
-  .scene::before {content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#0a1621,transparent 10%,transparent 94%,#0a1621);pointer-events:none}
-}
 @media (max-width:1160px) {
   :root {--gutter:4vw}
   .actions,nav {gap:22px}
   .bar {gap:18px}
   .logo {width:140px}
   .top-wa {padding:11px 15px}
-  .hero {--frame:110%;--hero:565px}
-  .scene {right:-5%}
+  .hero {--hero:565px}
   .copy p {max-width:40vw}
   h1 {font-size:5.1vw}
-  .spot {width:29px;height:29px}
   .industry-grid div {gap:14px}
   .card {padding-inline:14px}
   .card span {font-size:16px}
@@ -202,14 +190,11 @@ dialog::backdrop {background:#06121dc2;backdrop-filter:blur(6px)}
   nav {display:none;position:absolute;top:100%;left:0;right:0;padding:8px var(--gutter) 26px;background:#0b1822;box-shadow:0 26px 36px #0711194a}
   .expanded nav {display:block}
   nav a {display:block;border-top:1px solid #ffffff25;padding:17px 0;font-size:17px}
-  .hero {--hero:530px;--frame:113%}
-  .scene {right:-6%}
+  .hero {--hero:530px}
   .copy {padding-block:50px 32px}
   h1 {font-size:5vw}
   .copy p {max-width:42vw;font-size:15px}
   .copy .primary {min-height:48px;font-size:15px;padding:0 19px;gap:22px}
-  .spot {width:26px;height:26px;box-shadow:0 0 0 5px #66e5d448}
-  .scene img:first-child.current ~ .spots a[href$="#lights"] span {top:calc(100% + 14px);bottom:auto}
   .arrows button {width:40px;height:40px}
   #cards {grid-template-columns:repeat(6,1fr)}
   .card {grid-column:span 2;padding:20px}
@@ -230,20 +215,15 @@ dialog::backdrop {background:#06121dc2;backdrop-filter:blur(6px)}
   .top-wa svg {width:21px;height:21px}
   .actions {gap:17px}
   .burger {width:26px}
-  .hero {--frame:min(174%,1050px)}
-  .scene {right:0;bottom:0}
-  .scene img {mask-image:linear-gradient(transparent 0%,black 21%)}
-  .scene::after {background:linear-gradient(0deg,#040d15e6 0%,transparent 15%, transparent 40%, #0a1621a8 49%, #0a1621 55%)}
+  .hero {background:radial-gradient(ellipse at 50% 74%,#05313c,#081620 68%)}
   .hero-content {min-height:0;display:block}
-  .copy {max-width:none;padding:40px 0 0;margin-bottom:min(62vw,365px)}
+  .copy {padding:40px 0 0}
+  .scene {width:min(100vw,560px);margin:14px 0 4px;left:50%;transform:translateX(-50%)}
   .eyebrow {font-size:10.5px;letter-spacing:.14em;gap:12px}
   .eyebrow i {height:13px;width:4px;box-shadow:7px 0,14px 0}
   h1 {font-size:clamp(32px,9.75vw,60px);margin:16px 0 0;line-height:1.09}
   .copy p {max-width:470px;line-height:1.5;margin:18px 0 22px;font-size:clamp(15px,3.8vw,18px)}
   .copy .primary {min-height:48px}
-  .spot {width:25px;height:25px}
-  .spot::before,.spot::after {width:12px}
-  .spot span {display:none}
   .controls {gap:18px;padding-bottom:20px}
   .vehicle {font-size:12px;text-align:right;max-width:125px}
   .vehicle:before {display:none}
