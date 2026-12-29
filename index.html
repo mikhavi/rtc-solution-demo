@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#0a141c">
   <link rel="icon" href="assets/icon.svg">
   <link rel="preload" as="image" href="assets/hero/haul-drawing.webp">
-  <link rel="stylesheet" href="style.css?v=products-3">
+  <link rel="stylesheet" href="style.css?v=about-5">
   <script defer src="catalog.js?v=products-3"></script>
   <script defer src="app.js?v=industries-4"></script>
 </head>
@@ -75,13 +75,15 @@
           <h2 data-t="companyTitle">Комплексные решения в транспортной индустрии</h2>
           <p data-t="company"></p>
         </div>
-        <img class="office-photo" loading="lazy" src="assets/office.webp" width="700" height="428" alt="RTC Solution">
+        <figure class="office-photo">
+          <img loading="lazy" src="assets/office.webp" width="700" height="428" alt="RTC Solution">
+        </figure>
       </div>
-      <h3 data-t="differences">Что нас отличает</h3>
-      <div class="expertise">
-        <article><h4 data-t="expertise"></h4><p data-t="expertiseText"></p></article>
-        <article><h4 data-t="efficiency"></h4><p data-t="efficiencyText"></p></article>
-        <article><h4 data-t="experience"></h4><p data-t="experienceText"></p></article>
+      <span id="differences" hidden data-t="differences">Что нас отличает</span>
+      <div class="expertise" role="group" aria-labelledby="differences">
+        <article><h3 data-t="expertise"></h3><p data-t="expertiseText"></p></article>
+        <article><h3 data-t="efficiency"></h3><p data-t="efficiencyText"></p></article>
+        <article><h3 data-t="experience"></h3><p data-t="experienceText"></p></article>
       </div>
     </section>
     <section id="products" class="showcase section">
